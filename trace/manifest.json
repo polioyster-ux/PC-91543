@@ -1,0 +1,35 @@
+{
+  "format": "pc-trace/1",
+  "problem": "PC-91543",
+  "models": [
+    "GPT-6"
+  ],
+  "harness": "Codex",
+  "started": "2026-12-31T07:36:13Z",
+  "ended": "2026-12-31T08:22:19Z",
+  "events": 91,
+  "events_with_time": 91,
+  "unreadable_lines": 0,
+  "kind": "session",
+  "complete": false,
+  "omitted": [
+    "Selected research tool calls, their text results and public progress messages from the original Codex session. User messages and private content are excluded for privacy.",
+    "Environment setup, unrelated problem screening, administrative and publication steps, images and subsequent conversation are outside this selection.",
+    "Long source excerpts, ancillary file listings and diagnostics are shortened where flagged. Redactions also carry the truncated flag. Tool call identifiers are replaced with local labels. Times are UTC to whole seconds and line endings are normalized to LF.",
+    "The source name is an alias. Its SHA-256 covers the original session file prefix through record 699, the final included verification result."
+  ],
+  "removed": {
+    "workspace paths": 2,
+    "local application paths": 4,
+    "Git identity": 1,
+    "account detail": 1,
+    "original call identifiers": 41
+  },
+  "sources": [
+    {
+      "file": "codex-research-prefix.jsonl",
+      "records": 699,
+      "sha256": "5679ce1b544853f3f9481115fba4d7ff5f1fdc21aed0690dca316b83e4df2af6"
+    }
+  ]
+}

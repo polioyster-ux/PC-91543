@@ -48,4 +48,4 @@ python -I crosscheck.py
 - Q. Qian, [proof of the bound 1/750, pinned revision](https://github.com/QingyunQian/OpenProblemHunter/blob/0c7466d2a53ada156fcbe9a65978f0f23f79b590/problems/mathematical-physics/PC-091543-landau-weighted-projection/submission/solution.md).
 - X. Feng and Z. Wang, [Proposition 5.8](https://arxiv.org/pdf/2612.05077#page=32).
 
-OpenAI Codex (GPT-6) developed and drafted the argument and ran the checks. The accompanying work log records milestones of this run. A complete session export is outside this package.
+OpenAI Codex (GPT-6) developed and drafted the argument and ran the checks. The [work log](log.md) records milestones. The [redacted session record](trace/) includes the timestamped tool calls, results and progress messages for both bounds. Its [manifest](trace/manifest.json) lists omissions.

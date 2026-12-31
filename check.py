@@ -48,9 +48,9 @@ report("x >= 0.1", 1/(4*a0*Q(16, 15)) < Q('0.309')**2 and
        tmax/10 < Q('0.197')**2 and (Q('0.309')+Q('0.197'))**2 < Q('0.26'))
 report("large-T threshold", Q('0.26') == 80*Q('0.00325'))
 
-# Small T. Supremum of |B|^2 occurs at sqrt(57)-7.
+# Small T. The pointwise maximum of h|B|^2 occurs at |v|^2 = sqrt(57)-7.
 u, v = Q('0.54'), Q('0.55')
-report("|B| < 13/8", (u+7)**2 < 57 < (v+7)**2 and
+report("weighted L2 norm of B < 13/8", (u+7)**2 < 57 < (v+7)**2 and
        v**2*(v+4)**4 < Q(13, 8)**4*(1+u)**7)
 report("(1+13/sqrt(32))^2 < 11", Q('5.65')**2 < 32 and
        (1+13/Q('5.65'))**2 < 11)
@@ -62,6 +62,36 @@ for l, r, k, bound in zip(steps, steps[1:], [48, 19, 11, Q(15, 2)], upper):
     report("T in [%s, %s], residual factor > %s" % (l, r, k),
            4/R - 9/(R + D0/R**2) > (13+k)**2 and
            Q(1, 32)+Q(11)/k**2 < Q(bound) < 80*L)
+
+
+# A second certificate for the whole interval at once. See audit.md.
+def numerator(t):
+    a = 80*t-Q(1, 32)
+    return (4*D0-5*t**3)*a - (169*a+11)*t*(t**3+D0)
+
+
+def squared_gap(t):
+    return numerator(t)**2 - 26**2*11*(80*t-Q(1, 32))*(t*(t**3+D0))**2
+
+
+def positive_on_interval(poly, degree):
+    # Interpolate (1+z)^degree * poly((lo+hi*z)/(1+z)) over Q.
+    lo, hi = Q(steps[0]), Q(steps[-1])
+    coefficients = [Q(0)]*(degree+1)
+    for k in range(degree+1):
+        value = (1+k)**degree * poly((lo+hi*k)/(1+k))
+        term = [value]
+        for i in range(degree+1):
+            if i != k:
+                # Multiply by (z-i)/(k-i), low degree first.
+                term = [(x-i*y)/(k-i) for x, y in zip([0]+term, term+[0])]
+        coefficients = [x+y for x, y in zip(coefficients, term)]
+    assert coefficients[0] == poly(lo) and coefficients[-1] == poly(hi)
+    return all(x > 0 for x in coefficients)
+
+
+report("full interval, 6 positive coefficients", positive_on_interval(numerator, 5))
+report("full interval, 11 positive coefficients", positive_on_interval(squared_gap, 10))
 
 # Upper endpoint. mu[j] bounds E|X|^j in the unscaled model.
 mu = {0: Q(1), 2: Q(3), 3: Q('5.87'), 4: Q('11.47'), 5: Q('24.34'),

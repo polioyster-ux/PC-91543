@@ -4,7 +4,7 @@
 Faculty of Physics, M.V. Lomonosov Moscow State University<br>
 [ORCID 0009-0001-4898-207X](https://orcid.org/0009-0001-4898-207X) · Draft for review
 
-[Read the paper](Article.pdf) · [LaTeX source](Article.tex) · [Work log](log.md)
+[Read the paper](Article.pdf) · [LaTeX source](Article.tex) · [Verification notes](audit.md) · [Work log](log.md)
 
 ## Result
 
@@ -31,7 +31,7 @@ python -I check.py
 tectonic Article.tex
 ```
 
-[check.py](check.py) uses the Python standard library and exact fractions. It checks the determinant constant, moment inequalities, all entries of the interval comparison in Section 4, entropy slack and final endpoints. [Recorded output](check_output.txt). The proof of the analytic steps is in the paper.
+[check.py](check.py) uses the Python standard library and exact fractions. It checks the determinant constant, moment inequalities, all entries of the interval comparison in Section 4, entropy slack and final endpoints. An additional [polynomial certificate](audit.md) verifies the small-$T$ comparison over the whole interval at once. [Recorded output](check_output.txt). The proof of the analytic steps is in the paper.
 
 An optional numerical check uses NumPy. It tests the centered tensor identity on 60 weighted samples and integrates the example by Gauss–Legendre quadrature. The quadrature product is a test of the example only. It has no role in the certified bounds.
 

@@ -1,0 +1,22 @@
+PASS  3.14 < pi < 22/7
+PASS  2.718 < e < 2.7183
+PASS  4 det(Q) > 8.5e-8
+PASS  t <= 0.385 and T > 0.00046
+PASS  coefficient > 2.47
+PASS  x <= 0.1
+PASS  x >= 0.1
+PASS  large-T threshold
+PASS  |B| < 13/8
+PASS  (1+13/sqrt(32))^2 < 11
+PASS  T in [0.00046, 0.001], residual factor > 48
+PASS  T in [0.001, 0.0025], residual factor > 19
+PASS  T in [0.0025, 0.003], residual factor > 11
+PASS  T in [0.003, 0.00325], residual factor > 15/2
+PASS  longitudinal moment table
+PASS  energy < 3.0165
+PASS  M4 < 18.65, M6 < 97.5
+PASS  inverse scaling < 1.003
+PASS  normalized entropy < 1
+PASS  upper endpoint < 3/25
+PASS  endpoint ratio = 48/5 < 10
+All scalar checks passed. The analytic arguments are in Article.tex.

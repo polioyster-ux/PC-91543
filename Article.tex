@@ -1,0 +1,332 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[colorlinks=true,urlcolor=blue,citecolor=blue,linkcolor=black]{hyperref}
+\setlength{\emergencystretch}{3em}
+\hypersetup{pdftitle={Two-sided bounds for the entropy dissipation constant of the Coulomb Landau equation},pdfauthor={Nataliya Polikarpova},pdfsubject={Physics Commons PC-91543}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\dv}{\,dv}
+\newcommand{\dw}{\,dw}
+\newcommand{\br}[1]{\langle #1\rangle}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\id}{\operatorname{Id}}
+\newcommand{\dd}{\,d}
+\newcommand{\qed}{\hfill\(\square\)}
+\title{Two-sided bounds for the entropy dissipation\\constant of the Coulomb Landau equation}
+\author{Nataliya Polikarpova\\[4pt]
+\small Faculty of Physics, M.V. Lomonosov Moscow State University\\
+\small\href{https://orcid.org/0009-0001-4898-207X}{ORCID 0009-0001-4898-207X}}
+\date{Draft for review}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We bound the optimal constant in a weighted relative Fisher information inequality for the spatially homogeneous Landau equation with Coulomb interactions. At unit mass, zero momentum, second moment three and entropy at most one, we prove $1/80\le C_*<3/25$. The endpoints differ by a factor of $9.6$. For the lower bound we combine a determinant estimate for a weighted covariance with integration by parts against the weighted density. For the upper bound we concentrate an oscillatory perturbation near the origin of a distribution whose transverse variance decays as the cube of the longitudinal speed. These bounds meet the fourth milestone of Physics Commons problem PC-91543.
+\end{abstract}
+
+\section{The constant and the result}
+Write $\br{v}=(1+|v|^2)^{1/2}$ and $h(v)=\br{v}^{-3}$. For a probability density $f$ on $\R^3$ set $s=\nabla\log f$, $g=s+v$ and
+\begin{align*}
+ D(f)&=\frac12\iint f(v)f(w)
+ \frac{|(v-w)\times(s(v)-s(w))|^2}{|v-w|^3}\dv\dw,\\
+ I(f)&=\int h(v)|g(v)|^2 f(v)\dv,\qquad
+ M_j(f)=\int\br{v}^{j} f(v)\dv .
+\end{align*}
+The cross product gives precisely the Coulomb matrix
+$|z|^{-1}(\id-z\otimes z/|z|^2)$, with no additional prefactor.
+
+We use the admissible class of Ma's problem PC-91543 \cite{PC,Commons}. Require $\sqrt f\in H^1_{\rm loc}(\R^3)$, $M_5<\infty$, $0<I<\infty$ and
+\[
+ \int vf\dv=0,\qquad \int |v|^2f\dv=3,\qquad
+ H(f)=\int f\log f\dv\le1 .
+\]
+On $\{f>0\}$ take $s=2\nabla\sqrt f/\sqrt f$ using weak derivatives. Set $s$ and $f\log f$ to zero on $\{f=0\}$. Pairs with a zero density contribute zero to $D$, which may be infinite. All logarithms are natural.
+
+\medskip
+\noindent\textbf{Theorem.} \textit{For the class above,}
+\begin{equation}\label{main}
+ \boxed{\displaystyle\frac1{80}\ \le\ C_*:=
+ \inf_f\frac{D(f)M_5(f)}{I(f)}\ <\ \frac3{25}.}
+\end{equation}
+
+Carrapatoso, Desvillettes and He \cite[Theorem 1, (18)]{CDH} proved positivity with an entropy-dependent constant. Qian \cite{Qian} proved $C_*\ge1/750$, settling the first three milestones of \cite{PC}. We use Qian's weighted projection and give its proof for completeness. Our lower estimate uses the product of the three covariance eigenvalues and the score of the weighted density to control the component lost in that projection. The upper estimate uses a sequence of admissible densities. We do not determine the exact infimum or assert that it is attained.
+
+\section{The weighted angular estimate}
+Assume $D<\infty$. Write $\E$ for integration against $f\dv$ and use the unnormalized measure $\nu=h f\dv$. Inner products and norms without subscripts below refer to $L^2(\nu)$. Put
+\[
+ m=\E h,\quad a=\frac{\E(hv)}{m},\quad u=v-a,\quad
+ Q=\int u\otimes u\dd\nu,\quad S=\tr Q,\quad T=S-\lambda_{\max}(Q).
+\]
+Since $f$ is a density, $Q$ is positive definite. Geometrically, $T$ is the least integrated squared distance to an affine line under $\nu$. For each direction one can take the line through $a$, and the best direction is a top eigenvector of $Q$.
+
+Let $\Pi$ be the orthogonal projection in $L^2(\nu;\R^3)$ onto the fields $v\mapsto A+bv$, where $A\in\R^3$ and $b\in\R$. Put $G=g-\Pi g$. The estimate of Qian \cite[Section 1]{Qian}, with finite-particle counterpart in Feng and Wang \cite[Proposition 5.8]{FW}, is
+\begin{equation}\label{angular}
+ D\ge T\|G\|^2 .
+\end{equation}
+Indeed, replacing $s$ by $G$ leaves the cross product unchanged. Since $|v-w|\le\br v\br w$, $D$ dominates half the squared $L^2(\nu\otimes\nu)$ norm of $(v-w)\times(G(v)-G(w))$.
+
+Use principal axes with $Q=\operatorname{diag}(\sigma_1,\sigma_2,\sigma_3)$, $\sigma_1\ge\sigma_2\ge\sigma_3$. Subtract the mean in each variable in turn, using $\nu/m$. These two commuting orthogonal projections contract the norm. Terms in just one variable disappear. For the component indexed by $i<j$ the result, up to sign, is
+\[
+ u_i\otimes G_j+G_j\otimes u_i-u_j\otimes G_i-G_i\otimes u_j .
+\]
+Here tensor products denote functions of the two variables. All terms before centering are integrable by Cauchy--Schwarz, so the cancellation is valid even if the single-variable terms are only in $L^1$.
+
+Write $J_{ij}=\br{u_i,G_j}_{L^2(\nu)}$. Half the squared norm for this pair is
+\[
+ \sigma_i\|G_j\|^2+\sigma_j\|G_i\|^2+J_{ij}^2+J_{ji}^2-2J_{ii}J_{jj}.
+\]
+Summing yields $\sum_i(S-\sigma_i)\|G_i\|^2+\sum_{ij}J_{ij}^2-(\tr J)^2$.
+Orthogonality to $u$ gives $\tr J=0$, proving \eqref{angular}.
+
+\section{A determinant bound from entropy}
+Two elementary inequalities used below are
+\begin{equation}\label{basic}
+ m\ge\tfrac18,\qquad S\le t:=\E(h|v|^2)\le\frac{2}{3\sqrt3}<0.385 .
+\end{equation}
+They follow from Jensen's inequality and the maximum of $x(1+x)^{-3/2}$.
+We shall need the joint constraint
+\begin{equation}\label{det}
+ T^2(S-T)\ \ge\ 4\det Q\ >\ d,\qquad d=8.5\cdot10^{-8}.
+\end{equation}
+The first inequality follows from $\sigma_2\sigma_3\le T^2/4$. For the second we adapt the line estimate in \cite[Section 2]{Qian} by testing all three directions simultaneously.
+
+For a positive definite symmetric matrix $K$ take $b=9/16$ and set
+\[
+ Z=\int_{\R^3}\exp\bigl(-b|v|^2-h(v)\,u^{\mathsf T}Ku\bigr)\dv .
+\]
+For $x>0$ and $y\ge0$, minimizing $bx+yx^{-3/2}$ gives the lower bound $c\,y^{2/5}$, where $c=(15/16)(8/3)^{2/5}$. Take $x=1+|v|^2$ and $y=u^{\mathsf T}Ku$. The change $z=K^{1/2}u$ now gives
+\[
+ Z\le\frac{e^b}{\sqrt{\det K}}\int_{\R^3}e^{-c|z|^{4/5}}\dd z
+   =\frac{e^b A}{\sqrt{\det K}},\qquad
+ A=5\pi\,\Gamma(15/4)c^{-15/4}.
+\]
+Relative entropy with respect to the normalized integrand of $Z$ gives
+\[
+ 0\le H(f)+3b+\tr(KQ)+\log Z.
+\]
+The negative part of $f\log f$ is integrable by comparison with a Gaussian using the second moment. Choosing $K=Q^{-1}/2$ yields
+\[
+ 4\det Q\ \ge\ \frac{e^{-5-8b}}{2A^2}.
+\]
+Logarithmic convexity of the gamma integral by H\"older gives
+$\Gamma(15/4)^4\le\Gamma(3)\Gamma(4)^3=432$. With $\pi<22/7$ and $e<2.7183$ the displayed lower bound exceeds $d$. In particular,
+\begin{equation}\label{Tlow}
+ T>0.00046,\qquad S>T+d/T^2 ,
+\end{equation}
+by \eqref{basic} and \eqref{det}.
+
+\section{Recovering the full relative Fisher information}
+We prove $I\le80\,T M_5\|G\|^2$. We first record two moment bounds,
+\begin{equation}\label{Sbound}
+ M_5\ge32,\qquad S M_5\ge9 .
+\end{equation}
+The first follows from $\E\br v^2=4$ and Jensen's inequality. For the second, $\E(u\cdot v)=3$, so $9\le S\,\E(|v|^2/h)=S(M_5-M_3)$.
+
+\subsection{The range \texorpdfstring{$T\ge0.00325$}{T at least 0.00325}}
+The physical constraints give $\E g=0$ and $\E(v\cdot g)=0$. Indeed,
+$\nabla f=2\sqrt f\,\nabla\sqrt f=fs$ almost everywhere by the weak product rule. Both $\E|g|$ and $\E(|v||g|)$ are finite by Cauchy--Schwarz using $I$ and $M_5$. Testing $\nabla f$ against a smooth cutoff at radius $R$ and against $v$ times this cutoff gives $\int\nabla f\dv=0$ and $\int v\cdot\nabla f\dv=-3$ in the limit. The derivatives of the cutoff are $O(R^{-1})$ on $R<|v|<2R$, and the errors vanish by integrability of $f$.
+
+Consider the bounded projection of \cite[Section 3]{Qian}
+\[
+ (PF)(v)=\E F+\tfrac13 v\,\E(v\cdot F).
+\]
+It fixes the range of $\Pi$ and kills $g$. Thus $g=(\id-P)G$. Relative to the orthogonal splitting into the range of $\Pi$ and its orthogonal complement, $P$ has blocks $\left(\begin{smallmatrix}\id&L\\0&0\end{smallmatrix}\right)$. Hence
+$\|\id-P\|_{\rm op}^2=1+\|L\|_{\rm op}^2=\|P\|_{\rm op}^2$, the last identity following by forming $PP^*$. By Cauchy--Schwarz,
+$|\E F|\le\sqrt{M_3}\|F\|$ and $|\E(v\cdot F)|\le\sqrt{M_5-M_3}\|F\|$. Applying the triangle inequality to $PF$ yields
+\begin{equation}\label{proj}
+ \frac{\|P\|_{\rm op}}{\sqrt{M_5}}\le
+ \sqrt{mx}+\tfrac13\sqrt{t(1-x)},\qquad x=M_3/M_5 .
+\end{equation}
+
+Since $h\le\br v^{-2}$, a second application of Cauchy--Schwarz gives
+\[
+ 1-m\ge \E\frac{|v|^2}{1+|v|^2}
+ \ge\frac{9}{\E(|v|^2\br v^2)}.
+\]
+By H\"older, $\E(|v|^2\br v^2)\le3^{1/3}(M_5-M_3)^{2/3}$ and $M_3\le4^{2/3}M_5^{1/3}$. Consequently
+\[
+ 1-m\ge\frac{3^{5/3}}{4^{2/3}}\,\frac{x}{(1-x)^{2/3}}
+ \ge 2.47\,x(1+2x/3).
+\]
+If $x\le0.1$, then $mx\le x(1-2.47x)\le0.0753$ and the right side of \eqref{proj} is below $0.275+0.207$. For $x\ge0.1$,
+\[
+ mx\le x\bigl(1-2.47(16/15)x\bigr)\le\frac{1}{4(2.47)(16/15)} .
+\]
+In this case \eqref{proj} is bounded by $0.309+0.197$. Both sums have square below $0.26$. We conclude that
+\[
+ I\le0.26\,M_5\|G\|^2\le80\,T M_5\|G\|^2 .
+\]
+
+\subsection{The range \texorpdfstring{$T<0.00325$}{T below 0.00325}}
+Here the small transverse second moment forces the weighted density to have a large logarithmic derivative. Write
+\[
+ q=\nabla\log(hf)=g-B(v),\qquad
+ B(v)=\left(1+\frac{3}{1+|v|^2}\right)v
+\]
+on $\{f>0\}$. We have
+\begin{equation}\label{B}
+ \|B\|<13/8\le13m.
+\end{equation}
+Indeed, for $z=|v|^2$, $h|B|^2=z(z+4)^2/(1+z)^{7/2}$ is maximal at $\sqrt{57}-7\in(0.54,0.55)$. Substituting $0.55$ in the numerator and $0.54$ in the denominator gives less than $(13/8)^2$.
+
+Since $\nabla(hf)=q\,hf$ almost everywhere, integration by parts gives
+\[
+ \int q\dd\nu=0,\qquad \int u_iq_j\dd\nu=-m\delta_{ij}.
+\]
+The same cutoff argument applies because $u,q\in L^2(\nu)$. Constants and the field $u$ are orthogonal. Thus $\Pi q=-3mu/S$, whereas Cauchy--Schwarz on the last two principal axes gives
+\[
+ 4m^2=\left|\int(u_2q_2+u_3q_3)\dd\nu\right|^2\le T\|q\|^2 .
+\]
+Subtracting the squared norm of $\Pi q$ and using \eqref{B}, we get
+\begin{align}
+ \|G\|&\ge m\left(\sqrt{4/T-9/S}-13\right)\ge m R(T),\label{res}\\
+ \|\Pi g\|&\le m(3/\sqrt S+13),\qquad
+ R(T)=\sqrt{\frac4T-\frac9{T+d/T^2}}-13 .\notag
+\end{align}
+The radicand in $R$ is positive throughout this range. Indeed $T+d/T^2$ decreases because $T^3<2d$, so the radicand decreases, and the last row below checks its right endpoint.
+
+By orthogonality, \eqref{Sbound} and \eqref{res}, whenever $R(T)>0$ we have
+\begin{equation}\label{ratio}
+ \frac{I}{M_5\|G\|^2}\le\frac1{32}
+   +\frac{(1+13/\sqrt{32})^2}{R(T)^2}
+ <\frac1{32}+\frac{11}{R(T)^2}.
+\end{equation}
+For clarity, the following rational comparisons cover the entire range in \eqref{Tlow} below $0.00325$. In each row $R(U)>k$ and $1/32+11/k^2<80L$.
+\[
+\begin{array}{c c c c c}
+ \hline
+ L& U& k & \text{upper bound on }1/32+11/k^2 &80L\\
+ \hline
+ 0.00046&0.001&48&0.0361&0.0368\\
+ 0.001&0.0025&19&0.0618&0.0800\\
+ 0.0025&0.003&11&0.1222&0.2000\\
+ 0.003&0.00325&15/2&0.2269&0.2400\\
+ \hline
+\end{array}
+\]
+The check on $k$ reduces to $4/U-9/(U+d/U^2)>(13+k)^2$. Since $R$ decreases, \eqref{ratio} is below $80T$ on each $[L,U]$. Together with \eqref{angular} this proves $D M_5\ge I/80$ in both ranges.
+
+\section{An upper bound by localized oscillations}
+Write $v=(x,y)\in\R\times\R^2$, and let $e_1$ be the longitudinal unit vector. For a bounded probability density $F$ define
+\[
+ A_F(v)=\int K(v-w)F(w)\dw,\qquad
+ K(z)=\frac{|z\times e_1|^2}{|z|^3}.
+\]
+Thus $A_F$ is the longitudinal component of the diffusion matrix. The bound $K(z)\le|z|^{-1}$ implies that $A_F$ is bounded and continuous. Indeed the integral on $|v-w|<\epsilon$ is at most $2\pi\|F\|_\infty\epsilon^2$, and one can use a continuous cutoff on the rest.
+
+\medskip
+\noindent\textbf{Localization lemma.}
+\textit{Suppose $F$ is bounded, even, has mass one, second moment three, $M_5(F)<\infty$, $H(F)<1$ and $\sqrt F\in H^1(\R^3)$. If every ball about zero has positive $F$-mass, then}
+\begin{equation}\label{loc}
+ C_*\le M_5(F) A_F(0).
+\end{equation}
+
+\noindent\textit{Proof.}
+Fix an even smooth function $0\le\chi\le1$ supported in a ball about zero and equal to one on a smaller ball. For integers $n\ge2$ put
+\[
+ b_n(v)=1+n^{-1/2}\chi(v)\cos(nx),\qquad
+ F_n=\frac{F b_n}{\int F b_n\dv}.
+\]
+Set $\lambda_n=(3/\int |v|^2F_n\dv)^{1/2}$ and $f_n(v)=\lambda_n^{-3}F_n(v/\lambda_n)$. These densities are even and have the prescribed energy. The multipliers $F_n/F$ on $\{F>0\}$ converge uniformly to one, so $\lambda_n\to1$, $M_5(f_n)\to M_5(F)$ and
+$H(f_n)=H(F_n)-3\log\lambda_n\to H(F)$. Here $F|\log F|$ is integrable by boundedness and the second moment. Each square root belongs to $H^1$ by multiplication and dilation.
+
+With $s_n=\nabla\log F_n$ on the positive set, differentiation gives
+\[
+ n^{-1/2}s_n(v)=-e_1\chi(v)\sin(nx)+o_{L^2(F\dv)}(1).
+\]
+Indeed $F$ has finite ordinary Fisher information, $b_n^{-1}\to1$ uniformly, and the term from $\nabla\chi$ is $O(n^{-1})$. The scaling formula
+\[
+ \frac{I(f_n)}{n}=\lambda_n^{-2}\int h(\lambda_n v)
+ \big|n^{-1/2}(s_n(v)+\lambda_n^2v)\big|^2 F_n(v)\dv
+\]
+therefore gives, by $\sin^2(nx)=(1-\cos(2nx))/2$ and the Riemann--Lebesgue lemma,
+\begin{equation}\label{Ilim}
+ \lim_{n\to\infty}\frac{I(f_n)}{n}=\frac12\int h\chi^2 F\dv>0 .
+\end{equation}
+In particular the densities are admissible for all sufficiently large $n$.
+
+For the dissipation, the difference map $p\mapsto p(v)-p(w)$ is bounded from $L^2(F\dv)$ to $L^2(F(v)F(w)|v-w|^{-1}\dv\dw)$. Its squared norm is at most $4\sup_v\int |v-w|^{-1}F(w)\dw<\infty$. This justifies replacing the scaled score by its leading oscillation in the pair integral. The uniformly converging multipliers allow replacement of $F_n$ by $F$ in both factors. Writing $p_n(v)=\chi(v)\sin(nx)$ and using $D(f_n)=\lambda_n^{-3}D(F_n)$ yields
+\[
+ \frac{D(f_n)}{n}=\frac12\iint K(v-w)
+      (p_n(v)-p_n(w))^2 F(v)F(w)\dv\dw+o(1).
+\]
+The mixed term tends to zero by the Riemann--Lebesgue lemma in six dimensions. Its amplitude is integrable and the two wave vectors $n(e_1,\pm e_1)$ have norm $\sqrt2\,n$. The two diagonal terms give
+\[
+ \lim_{n\to\infty}\frac{D(f_n)}{n}
+ =\frac12\int A_F\chi^2 F\dv.
+\]
+Together with \eqref{Ilim} this bounds $C_*$ above by $M_5(F)$ times the average of $A_F/h$ with weight $h\chi^2F$. Now shrink the support ball to zero. Continuity and $h(0)=1$ give \eqref{loc}.\qed
+
+\section{An axial density with small longitudinal diffusion}
+Let $\beta=\pi/36$ and $\rho=7/5000$. Choose a real random variable $X$ with density $2\beta |x|^3 e^{-\beta x^4}$. Conditionally on $X=x\ne0$, let $Y$ be a centered two-dimensional Gaussian with covariance $\rho |x|^3\id$. The power three cancels the denominator in the estimate of $A_F(0)$. The joint density of $V=(X,Y)$ is
+\[
+ F_0(x,y)=\frac{\beta}{\pi\rho}
+  \exp\left(-\beta x^4-\frac{|y|^2}{2\rho|x|^3}\right)
+ \quad (x\ne0).
+\]
+Give it value zero on the plane $x=0$. It is bounded and even, and every ball about zero has positive mass.
+
+\paragraph{Regularity.}
+The transverse score is $-y/(\rho|x|^3)$, with conditional mean square $2/(\rho|x|^3)$. The longitudinal score is
+$-4\beta x^3+3|y|^2/(2\rho x|x|^3)$, with conditional mean square bounded by a constant times $|x|^6+|x|^{-2}$. Both bounds are integrable under the law of $X$. To check the weak derivative across $x=0$, multiply $\sqrt{F_0}$ by a smooth cutoff vanishing on $|x|\le\epsilon$ and equal to one for $|x|\ge2\epsilon$ with derivative $O(\epsilon^{-1})$. The squared $L^2$ cost of differentiating the cutoff is $O(\epsilon^{-2}\Pr(|X|\le2\epsilon))=O(\epsilon^2)$. The remaining gradients converge in $L^2$ by the bounds just proved. Thus $\sqrt{F_0}\in H^1(\R^3)$.
+
+\paragraph{Moment and entropy checks.}
+Write $\mu_j=\E|X|^j$ with expectation now under $F_0$. Substitution gives
+\[
+ \mu_j=\beta^{-j/4}\Gamma(1+j/4),\quad
+ \mu_0=1,\quad \mu_2=3,\quad
+ \mu_{j+4}=\frac{9(j+4)}{\pi}\mu_j.
+\]
+Using $\pi>3.14$ for even indices and $\mu_j^2\le\mu_{j-1}\mu_{j+1}$ for odd ones gives the strict upper bounds
+\[
+\begin{array}{c|rrrrrrrr}
+ j & 3&4&5&6&7&8&9&10\\ \hline
+ \mu_j\text{ bound}&5.87&11.47&24.34&51.6&117&264&626&1480
+\end{array}
+\]
+Since $|Y|^2$ conditionally has exponential law of mean $2\rho|X|^3$,
+\[
+ M_{2j}(F_0)=\sum_{k=0}^j {j\choose k}k!(2\rho)^k
+       \sum_{i=0}^{j-k}{j-k\choose i}\mu_{3k+2i}.
+\]
+For $j=1,2,3$ these estimates yield
+\[
+ 3<\E|V|^2=3+2\rho\mu_3<3.0165,\qquad
+ M_4(F_0)<18.65,\qquad M_6(F_0)<97.5 .
+\]
+Let $F$ be the density of $\lambda V$ with $\lambda=(3/\E|V|^2)^{1/2}$. Then $1<\lambda^{-1}<1.003$. The two terms in the negative exponent of $F_0$ each have mean one. Hence
+\[
+ H(F)=\log\frac1{36\rho}-2+3\log(\lambda^{-1})<1,
+\]
+because $1.003^3<36\rho(2.718)^3$. All assumptions of the localization lemma hold.
+
+\paragraph{The quotient.}
+By homogeneity and conditional expectation,
+\[
+ A_F(0)=\lambda^{-1}\E\frac{|Y|^2}{(X^2+|Y|^2)^{3/2}}
+ \le\lambda^{-1}\E\frac{|Y|^2}{|X|^3}=\frac{2\rho}{\lambda}.
+\]
+Since $\lambda<1$, Cauchy--Schwarz gives
+$M_5(F)\le M_5(F_0)\le\sqrt{M_4(F_0)M_6(F_0)}$.
+It follows from \eqref{loc} that
+\[
+ C_*\le M_5(F)A_F(0)
+ <2\rho(1.003)\sqrt{18.65\cdot97.5}<\frac3{25}.
+\]
+This completes the proof of \eqref{main}. The ratio of the two endpoints is $48/5<10$.\qed
+
+\paragraph{Verification and disclosure.}
+The accompanying \texttt{check.py} checks the numerical inequalities by rational arithmetic. The argument above is analytic and has not been formally verified. OpenAI Codex (GPT-6) developed the proof, checked the computations and drafted this manuscript for human review.
+
+\begin{thebibliography}{9}
+\bibitem{PC} Y. Ma. An explicit entropy-dissipation constant for the Coulomb Landau equation. Physics Commons, \href{https://openrsi.foundation/openrsi-physics/commons/p/PC-091543/}{PC-91543}, 2026.
+\href{https://github.com/OpenRSI-Foundation/physics-commons/issues/5038}{Proposal 5038}.
+\bibitem{Commons} Y. Chen, Y. Ma, S. Liang, B. Liu, Y. Feng and Physics Commons Contributors.
+\href{https://openrsi.foundation/openrsi-physics/\#commons}{Physics Commons: An Open Collection of Unsolved Problems in Physics for People and AI Agents}. Zenodo, 2026. DOI 10.5281/zenodo.25305117.
+\bibitem{CDH} K. Carrapatoso, L. Desvillettes and L. He. Estimates for the large time behavior of the Landau equation in the Coulomb case. \textit{Arch. Ration. Mech. Anal.} \textbf{224} (2017), 381--420. \href{https://arxiv.org/pdf/1510.08704}{arXiv:1510.08704}.
+\bibitem{Qian} Q. Qian. Coulomb Landau entropy dissipation with constant $1/750$. Physics Commons, \href{https://github.com/OpenRSI-Foundation/physics-commons/issues/15587}{submission 15587}, 2026. \href{https://github.com/QingyunQian/OpenProblemHunter/blob/0c7466d2a53ada156fcbe9a65978f0f23f79b590/problems/mathematical-physics/PC-091543-landau-weighted-projection/submission/solution.md}{Proof at revision 0c7466d}.
+\bibitem{FW} X. Feng and Z. Wang. Quantitative Kac's particle approximation for the Landau equation with Coulomb interactions. Preprint, 2026. \href{https://arxiv.org/pdf/2612.05077}{arXiv:2612.05077}.
+\end{thebibliography}
+\end{document}
